@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>ChronoCore — CPU Scheduling Simulator</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Schibsted+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body data-page="home">
+    <div class="wrap">
+      <header>
+        <div>
+          <h1>ChronoCore — CPU Scheduling Simulator</h1>
+        </div>
+      </header>
+
+<section class="card" aria-labelledby="h-algs">
+        <h2 id="h-algs">Scheduling Algorithms</h2>
+        <div class="alg-cards">
+          <a class="alg-card" href="first-come-first-serve.html">
+            <h1>FCFS</h1>
+            <span
+              >First-Come-First-Served: runs processes strictly in arrival order until completion.</span
+            >
+          </a>
+          <a class="alg-card" href="shortest-job-first.html">
+            <h1>SJF</h1>
+            <span
+              >Non-preemptive Shortest Job First: runs the shortest arrived burst to completion; ties break by arrival.</span
+            >
+          </a>
+          <a class="alg-card" href="preemptive-priority.html">
+            <h1>PP</h1>
+            <span
+              >Preemptive Priority: higher numbers preempt the running process immediately; ties break by arrival.</span
+            >
+          </a>
+          <a class="alg-card" href="round-robin.html">
+            <h1>RR</h1>
+            <span
+              >Round Robin: runs each process for up to one time quantum before re-queuing.</span
+            >
+          </a>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="h-overview">
+        <h2 id="h-overview">Overview &amp; Project Information</h2>
+        <div class="home-grid">
+          <div class="info-box">
+            <h3>About This Simulator</h3>
+            <p style="text-align:justify">
+              This is a simple CPU scheduling simulator for educational purposes. It allows you to simulate and visualize different CPU scheduling algorithms and see how each algorithm schedules them.
+            </p>
+          </div>
+          <div class="info-box">
+            <h3>Key Scheduling Metrics</h3>
+            <p>
+              <strong>CT</strong> (Completion Time): When a process finishes.<br />
+              <strong>TAT</strong> (Turnaround Time): CT &minus; Arrival.<br />
+              <strong>WT</strong> (Waiting Time): TAT &minus; Burst.
+            </p>
+          </div>
+          <div class="info-box">
+            <h3>Team / Author Info</h3>
+            <p>Eldridge Shean M. Camaya</p>
+            <p>Luis Carlo F. Deduyo</p>
+            <p>3rd Year, BS Information Technology in Mapua University</p>
+            <p>ITS150P - CM12</p>
+          </div>
+        </div>
+      </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>

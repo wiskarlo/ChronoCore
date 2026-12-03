@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Preemptive Priority — ChronoCore</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Schibsted+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="prio">
+    <div class="wrap">
+      <header>
+        <div>
+          <h1>Preemptive Priority — ChronoCore</h1>
+        </div>
+        <button id="theme" aria-label="Toggle dark mode">Toggle theme</button>
+      </header>
+
+      <nav class="tabs" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+      </nav>
+
+      <section class="card" aria-labelledby="h-in">
+        <h2 id="h-in">Processes</h2>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Process</th>
+                <th>Arrival (ms)</th>
+                <th>Burst (ms)</th>
+                <th>Priority</th>
+                <th><span class="sr">Remove</span></th>
+              </tr>
+            </thead>
+            <tbody id="pbody"></tbody>
+          </table>
+        </div>
+        <div class="row" style="margin-top: 12px">
+          <button id="add" class="pri">Add process</button>
+          <button id="reset">Reset to defaults</button>
+        </div>
+        <p class="err" id="err" role="alert"></p>
+      </section>
+
+      <section class="card" aria-labelledby="h-sim">
+        <h2 id="h-sim" style="margin-bottom: 6px">
+          Priority (preemptive) Simulation
+        </h2>
+        <p class="note" id="desc"></p>
+        <div
+          class="row"
+          style="justify-content: space-between; margin-bottom: 8px"
+        >
+          <h3>Gantt chart</h3>
+          <button id="replay">Replay animation</button>
+        </div>
+        <div class="gscroll"><div class="gin" id="gin"></div></div>
+        <p class="order" id="order"></p>
+        <div class="legend" id="legend"></div>
+        <h3 style="margin: 20px 0 6px">Results</h3>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Process</th>
+                <th>Arrival</th>
+                <th>Burst</th>
+                <th>Priority</th>
+                <th>Completion (CT)</th>
+                <th>Turnaround (TAT)</th>
+                <th>Waiting (WT)</th>
+              </tr>
+            </thead>
+            <tbody id="rbody"></tbody>
+            <tfoot id="rfoot"></tfoot>
+          </table>
+        </div>
+        <p class="formula">
+          <b>Formula: </b>CT = time the process finishes | TAT = CT &minus;
+          Arrival | WT = TAT &minus; Burst
+        </p>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
