@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ChronoCore · CPU scheduling simulator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="home">
+    <a class="skip" href="#main">Skip to the comparison</a>
+    <header class="band">
+      <div class="wrap">
+        <a class="mark" href="index.html">ChronoCore</a>
+        <nav aria-label="Algorithms">
+          <ul class="tabs">
+            <li><a href="index.html" aria-current="page">Overview</a></li>
+            <li><a href="first-come-first-serve.html">FCFS</a></li>
+            <li><a href="shortest-job-first.html">SJF</a></li>
+            <li><a href="preemptive-priority.html">Priority</a></li>
+            <li><a href="round-robin.html">Round Robin</a></li>
+          </ul>
+        </nav>
+        <button class="theme" id="theme" type="button" aria-pressed="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
+          <span class="label">Dark theme</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <div class="head">
+        <h1>Four schedulers, one set of processes</h1>
+        <p class="rule-text">The same processes run through FCFS, SJF, Preemptive Priority and Round Robin. Edit them under Processes and every timetable reruns. Open an algorithm for its full timeline and per-process results.</p>
+      </div>
+
+      <div class="workspace">
+        <div class="work-main">
+          <section class="section" aria-labelledby="h-compare">
+            <div class="section-head">
+              <h2 id="h-compare">Comparison</h2>
+              <p>Lower is better in every column.</p>
+            </div>
+            <p class="stale-note" id="stale" hidden></p>
+            <div class="table-wrap">
+              <table class="ruled compare-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Algorithm</th>
+                    <th scope="col">Average turnaround<small>ms</small></th>
+                    <th scope="col">Average waiting<small>ms</small></th>
+                    <th scope="col" class="wide-only">Waiting, to scale</th>
+                    <th scope="col">Context switches</th>
+                  </tr>
+                </thead>
+                <tbody id="summary-body"></tbody>
+              </table>
+            </div>
+            <p class="verdict" id="verdict"></p>
+            <p class="footnote">A context switch is counted each time the CPU moves from one process to a different one. The first process to start is not counted.</p>
+          </section>
+
+          <section class="section" aria-labelledby="h-tracks">
+            <div class="section-head">
+              <h2 id="h-tracks">CPU timelines</h2>
+              <p>Each track is one algorithm on the same time scale.</p>
+            </div>
+            <div class="tt-wrap" role="region" aria-label="CPU timelines, scrolls sideways on small screens">
+              <figure class="tt compare" id="compare" aria-label="CPU timelines for all four algorithms"></figure>
+            </div>
+          </section>
+        </div>
+
+        <aside class="work-side" aria-labelledby="h-proc">
+          <section class="panel" id="processes">
+            <div class="section-head">
+              <h2 id="h-proc">Processes</h2>
+              <p id="pcount"></p>
+            </div>
+            <div class="table-wrap">
+              <table class="ruled editor">
+                <thead>
+                  <tr>
+                    <th scope="col">Process</th>
+                    <th scope="col">Arrival<small>ms</small></th>
+                    <th scope="col">Burst<small>ms</small></th>
+                    <th scope="col">Priority<small>higher first</small></th>
+                    <th scope="col"><span class="sr">Remove</span></th>
+                  </tr>
+                </thead>
+                <tbody id="pbody"></tbody>
+              </table>
+            </div>
+            <p class="err" id="err" role="alert"></p>
+            <div class="editor-foot">
+              <button class="btn solid" id="add" type="button">Add process</button>
+              <button class="btn" id="reset" type="button">Reset to lab defaults</button>
+            </div>
+            <label class="quantum side-q">Round Robin quantum
+              <input type="number" id="q" inputmode="numeric" min="1" step="1" value="4" aria-describedby="err" />
+              ms</label>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="colophon">
+      <div class="wrap">
+        <dl class="colophon-grid">
+          <div>
+            <dt>Project</dt>
+            <dd><strong>ChronoCore</strong> · OS Laboratory Exercise 4</dd>
+          </div>
+          <div>
+            <dt>Group</dt>
+            <dd><span>Eldridge Shean M. Camaya</span><span>Luis Carlo F. Deduyo</span></dd>
+          </div>
+          <div>
+            <dt>Course</dt>
+            <dd>ITS150P · CM12 · BS IT, 3rd Year · Mapúa University</dd>
+          </div>
+        </dl>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Round Robin · ChronoCore</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="rr">
+    <a class="skip" href="#main">Skip to the timetable</a>
+    <header class="band">
+      <div class="wrap">
+        <a class="mark" href="index.html">ChronoCore</a>
+        <nav aria-label="Algorithms">
+          <ul class="tabs">
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="first-come-first-serve.html">FCFS</a></li>
+            <li><a href="shortest-job-first.html">SJF</a></li>
+            <li><a href="preemptive-priority.html">Priority</a></li>
+            <li><a href="round-robin.html" aria-current="page">Round Robin</a></li>
+          </ul>
+        </nav>
+        <button class="theme" id="theme" type="button" aria-pressed="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
+          <span class="label">Dark theme</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <div class="head">
+        <h1>Round Robin</h1>
+        <p class="rule-text" id="desc"></p>
+        <div class="facts">
+          <label class="quantum">Quantum
+            <input type="number" id="q" inputmode="numeric" min="1" step="1" value="4" aria-describedby="err" />
+            ms</label>
+          <span id="facts"></span>
+          <a class="jump" href="#processes">Edit processes</a>
+        </div>
+      </div>
+
+      <div class="workspace">
+        <div class="work-main">
+          <section class="section" aria-labelledby="h-chart">
+            <div class="section-head">
+              <h2 id="h-chart">Timetable</h2>
+              <p>Top track is the CPU. Each row below follows one process.</p>
+              <div class="tools">
+                <button class="btn" id="replay" type="button">
+                  <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>
+                  Replay schedule
+                </button>
+              </div>
+            </div>
+            <p class="stale-note" id="stale" hidden></p>
+            <div class="tt-wrap" role="region" aria-label="Timetable, scrolls sideways on small screens">
+              <figure class="tt" id="chart" aria-label="Round Robin timeline"></figure>
+            </div>
+            <ul class="legend">
+              <li><span class="key arr" aria-hidden="true"></span>Arrives</li>
+              <li><span class="key wait" aria-hidden="true"></span>Waiting</li>
+              <li><span class="key run" aria-hidden="true"></span>Running, in the process colour</li>
+              <li><span class="key done" aria-hidden="true"></span>Completes, at the time shown</li>
+            </ul>
+            <p class="readout" id="readout" aria-live="polite">Point at or tap a process in the chart or the results to follow it.</p>
+          </section>
+
+          <section class="section" aria-labelledby="h-results">
+            <div class="section-head">
+              <h2 id="h-results">Results</h2>
+              <p>Turnaround = completion − arrival. Waiting = turnaround − burst.</p>
+            </div>
+            <div class="table-wrap">
+              <table class="ruled">
+                <thead>
+                  <tr>
+                    <th scope="col">Process</th>
+                    <th scope="col" class="echo">Arrival<small>ms</small></th>
+                    <th scope="col" class="echo">Burst<small>ms</small></th>
+                    <th scope="col" class="echo">Priority</th>
+                    <th scope="col" class="sep">Completion<small>CT, ms</small></th>
+                    <th scope="col">Turnaround<small>TAT, ms</small></th>
+                    <th scope="col">Waiting<small>WT, ms</small></th>
+                  </tr>
+                </thead>
+                <tbody id="rbody"></tbody>
+                <tfoot id="rfoot"></tfoot>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <aside class="work-side" aria-labelledby="h-proc">
+          <section class="panel" id="processes">
+            <div class="section-head">
+              <h2 id="h-proc">Processes</h2>
+              <p id="pcount"></p>
+            </div>
+            <p class="side-sum" id="side-sum" aria-live="polite"></p>
+            <div class="table-wrap">
+              <table class="ruled editor">
+                <thead>
+                  <tr>
+                    <th scope="col">Process</th>
+                    <th scope="col">Arrival<small>ms</small></th>
+                    <th scope="col">Burst<small>ms</small></th>
+                    <th scope="col">Priority<small>higher first</small></th>
+                    <th scope="col"><span class="sr">Remove</span></th>
+                  </tr>
+                </thead>
+                <tbody id="pbody"></tbody>
+              </table>
+            </div>
+            <p class="err" id="err" role="alert"></p>
+            <div class="editor-foot">
+              <button class="btn solid" id="add" type="button">Add process</button>
+              <button class="btn" id="reset" type="button">Reset to lab defaults</button>
+            </div>
+            <p class="hint">Changes apply to all four algorithms.</p>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="colophon">
+      <div class="wrap">
+        <dl class="colophon-grid">
+          <div>
+            <dt>Project</dt>
+            <dd><strong>ChronoCore</strong> · OS Laboratory Exercise 4</dd>
+          </div>
+          <div>
+            <dt>Group</dt>
+            <dd><span>Eldridge Shean M. Camaya</span><span>Luis Carlo F. Deduyo</span></dd>
+          </div>
+          <div>
+            <dt>Course</dt>
+            <dd>ITS150P · CM12 · BS IT, 3rd Year · Mapúa University</dd>
+          </div>
+        </dl>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
